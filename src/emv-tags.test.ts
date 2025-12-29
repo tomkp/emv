@@ -232,4 +232,18 @@ describe('format', () => {
         // Should NOT show garbage ASCII
         assert.ok(!result.includes('['), 'Should not show ASCII in brackets');
     });
+
+    it('should format Track 1 Discretionary Data with decoded ASCII on new line', () => {
+        // Tag 9F1F (TRACK_1_DD): ASCII-encoded discretionary data "123456789012345"
+        const response = createMockResponse(
+            Buffer.from([0x9f, 0x1f, 0x0f, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35])
+        );
+        const result = format(response);
+        // Should show raw hex
+        assert.ok(result.includes('313233343536373839303132333435'), 'Should contain raw hex');
+        // Should show decoded ASCII value on new line (not in brackets)
+        assert.ok(result.includes('123456789012345'), 'Should contain decoded ASCII');
+        // Should NOT use bracket format
+        assert.ok(!result.includes('[123456789012345]'), 'Should not show ASCII in brackets');
+    });
 });
