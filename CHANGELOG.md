@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-11-29
+
 ### Changed
 
 - The published package no longer includes compiled test files, roughly halving its size.
+- Updated dependencies, including `ink` 8.
 
 ## [3.0.0] - 2026-11-29
 
