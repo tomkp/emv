@@ -12,3 +12,7 @@ updates:
               exclude-patterns:
                   - 'smartcard'
                   - '@tomkp/ber-tlv'
+      ignore:
+          # typescript-eslint 8 supports TypeScript <6.1.0 only
+          - dependency-name: 'typescript'
+            update-types: ['version-update:semver-major']
