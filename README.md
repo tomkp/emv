@@ -24,6 +24,14 @@ New to EMV? Read the [EMV Overview](docs/emv-overview.md) to understand how chip
 npm install -g emv
 ```
 
+Or run it without installing, using `npx`:
+
+```bash
+npx emv              # interactive explorer
+npx emv readers      # list card readers
+npx emv list-apps    # list the applications on the inserted card
+```
+
 ## Quick Start
 
 Run the interactive explorer:
