@@ -253,7 +253,7 @@ function toError(err: unknown): Error {
  */
 async function createDevices(): Promise<DevicesLike> {
     const { Devices } = await import('smartcard');
-    return new Devices() as DevicesLike;
+    return new Devices();
 }
 
 const INVALID_AID = 'Invalid AID format. AID must be 5-16 bytes in hex (e.g., a0000000041010)';
